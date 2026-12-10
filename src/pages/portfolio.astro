@@ -2,124 +2,219 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ProjectTimeline from '../components/ProjectTimeline.astro';
+import { clientProjects, projectCount, company, businessAreas, fmtDate, durationOf } from '../data/projects';
 
-const projects = [
-  {
-    title: '웅진씽크빅 AI 교육 서비스',
-    category: 'AI / EdTech',
-    desc: '웅진씽크빅 AI 기반 교육 플랫폼 유지보수 및 기능 개선. Spring Boot + Java 기반 백엔드 시스템 운영 및 신규 AI 연동 기능 개발.',
-    tags: ['Spring Boot', 'Java', 'AWS', 'MySQL', 'AI 연동'],
-    accent: 'border-blue-700',
-  },
-  {
-    title: '레퍼런스커피 이커머스',
-    category: 'E-Commerce / Brand',
-    desc: '네이버 스마트스토어 연동 커피 이커머스 플랫폼. 재고 관리, 주문 처리, 고객 관리 자동화. 200+ 누적 고객, 4.8★ 평점.',
-    tags: ['Spring Boot', 'Naver API', 'MySQL', 'GitHub Actions'],
-    accent: 'border-coffee-700',
-  },
-  {
-    title: 'RefX 홈페이지',
-    category: 'Web / JAMstack',
-    desc: 'Astro + Tailwind CSS 기반 정적 사이트. GitHub Pages 호스팅, 월 $1.5 운영, 43초 배포. Claude Code로 AI 개발 자동화.',
-    tags: ['Astro 5', 'Tailwind CSS', 'GitHub Pages', 'Claude Code', 'MCP'],
-    accent: 'border-terra',
-  },
-  {
-    title: 'Claude Code 자동화 파이프라인',
-    category: 'AI / DevOps',
-    desc: 'Claude Code + MCP + Git Worktree + tmux를 활용한 AI 페어 프로그래밍 개발 자동화 시스템. 개발 생산성 3배 향상.',
-    tags: ['Claude Code', 'MCP Protocol', 'Git Worktree', 'tmux', 'Python'],
-    accent: 'border-green-500',
-  },
+const stats = [
+  { label: '수행 프로젝트', value: company.projectsLabel, unit: '건' },
+  { label: '거래처', value: String(company.partners), unit: '개사' },
+  { label: '사업 영역', value: String(company.areas), unit: '개' },
+  { label: '창업', value: company.foundedLabel, unit: '' },
 ];
+
+const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
 ---
 
-<BaseLayout title="포트폴리오 - RefX" description="RefX의 주요 프로젝트와 기술 사례">
+<BaseLayout
+  title="포트폴리오 - RefX"
+  description="레퍼런스엑스(RefX)가 수행한 백엔드·클라우드 프로젝트. 주요 프로젝트 6건의 기간 타임라인과 사업 영역 6개별 수행 프로젝트를 정리했습니다."
+>
   <Header />
   <main>
-    <!-- Hero: Minimal Bold -->
-    <section class="py-24 lg:py-32 bg-white dark:bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <span class="font-display text-label text-terra tracking-widest uppercase block mb-4">Portfolio</span>
-          <h1 class="font-display font-black text-5xl md:text-6xl leading-tight text-gray-900 dark:text-white mb-6">
-            기술로 만든<br><span class="text-blue-700 dark:text-blue-400">실제 결과물</span>
-          </h1>
-          <p class="text-gray-600 dark:text-slate-300 text-lg leading-relaxed mb-6">
-            개발 서비스부터 자체 브랜드까지, RefX가 실제로 만들고 운영하는 프로젝트들입니다.
+    <!-- Hero -->
+    <section class="bg-slate-50 dark:bg-slate-950">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-10 lg:pb-12">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <div class="lg:col-span-6">
+            <p class="eyebrow mb-4">Portfolio</p>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-slate-900 dark:text-white mb-5">
+              수행 프로젝트
+            </h1>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+              2025년 3월 창업 이후 수행한 프로젝트입니다.
+              주요 프로젝트 {projectCount}건은 실제 기간과 함께, 그 밖의 프로젝트는 사업 영역별로 정리했습니다.
+            </p>
+          </div>
+          <dl class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-y-6 border-t border-slate-200 dark:border-white/10 pt-6" aria-label="회사 전체 현황">
+            {stats.map((s) => (
+              <div>
+                <dt class="text-xs text-slate-500 dark:text-slate-400 mb-1.5">{s.label}</dt>
+                <dd class="num font-display font-bold text-3xl text-slate-900 dark:text-white">
+                  {s.value}{s.unit && <span class="font-sans text-sm font-medium text-slate-500 dark:text-slate-400 ml-1">{s.unit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주요 프로젝트: 타임라인 + 목록 -->
+    <section class="bg-slate-50 dark:bg-slate-950 pb-16 lg:pb-24">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 space-y-5">
+
+        <!-- 타임라인 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-panel shadow-e2 dark:shadow-none">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 sm:px-8 pt-6">
+            <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">주요 프로젝트 <span class="num">{projectCount}</span>건 타임라인</h2>
+            <p class="num font-mono text-xs text-slate-500 dark:text-slate-400">2025.05 – 2026.10 · 월 단위 눈금</p>
+          </div>
+          <div class="px-5 sm:px-8 pt-4 pb-6">
+            <ProjectTimeline />
+          </div>
+        </div>
+
+        <!-- 목록 -->
+        <div class="surface rounded-card overflow-hidden">
+          <div class={`hidden lg:grid ${rowCols} gap-x-6 items-center h-11 px-8 bg-slate-50 dark:bg-white/[0.03] border-b border-slate-200 dark:border-white/10 text-xs font-medium text-slate-500 dark:text-slate-400`}>
+            <span>고객사</span>
+            <span>프로젝트</span>
+            <span>과업 · 기술</span>
+            <span>기간</span>
+            <span class="text-right">개월</span>
+            <span class="text-right">상태</span>
+          </div>
+          <ul class="divide-y divide-slate-200 dark:divide-white/10">
+            {clientProjects.map((p) => {
+              const d = durationOf(p);
+              return (
+                <li class={`grid grid-cols-[minmax(0,1fr)_auto] ${rowCols} gap-x-6 gap-y-2 items-center px-5 sm:px-8 py-4 lg:py-0 lg:h-16 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors`}>
+                  <p class="text-sm font-bold text-slate-900 dark:text-white">{p.client}</p>
+                  <p class="col-span-2 lg:col-span-1 row-start-2 lg:row-start-auto text-sm text-slate-700 dark:text-slate-300 lg:truncate">{p.title}</p>
+                  <ul class="col-span-2 lg:col-span-1 row-start-3 lg:row-start-auto flex flex-wrap gap-1.5">
+                    {p.work.map((w) => (
+                      <li class="text-xs px-2 py-0.5 rounded-tag bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">{w}</li>
+                    ))}
+                    {p.stack.map((t) => (
+                      <li class="font-mono text-xs px-2 py-0.5 rounded-tag border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200">{t}</li>
+                    ))}
+                  </ul>
+                  <p class="col-span-2 lg:col-span-1 row-start-4 lg:row-start-auto num font-mono text-xs text-slate-500 dark:text-slate-400">
+                    <time datetime={p.start}>{fmtDate(p.start)}</time> – <time datetime={p.end}>{fmtDate(p.end)}</time>
+                    <span class="lg:hidden font-sans"> · {d.label}</span>
+                  </p>
+                  <p class="hidden lg:block num text-xs text-right text-slate-700 dark:text-slate-200">{d.label}</p>
+                  <span class="col-start-2 row-start-1 lg:col-start-auto lg:row-start-auto justify-self-end inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7" /></svg>
+                    완료
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 사업 영역별 수행 프로젝트 -->
+    <section class="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-white/10 py-16 lg:py-24">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="eyebrow mb-3">사업 영역 <span class="num">{company.areas}</span>개</p>
+          <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight text-slate-900 dark:text-white mb-4">영역별 수행 프로젝트</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            주요 프로젝트와 그 밖의 수행 프로젝트를 사업 영역별로 묶었습니다.
+            <span class="inline-flex items-center align-middle text-[11px] font-medium px-1.5 py-0.5 rounded-tag bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 mx-0.5">주요</span>
+            표시는 위 타임라인에 있는 프로젝트입니다.
           </p>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 text-sm font-mono rounded-full border border-gray-200 dark:border-slate-700">
-            4 Projects
-          </span>
         </div>
-      </div>
-    </section>
 
-    <!-- Projects Grid -->
-    <section class="pb-24 bg-white dark:bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="grid md:grid-cols-2 gap-8">
-          {projects.map(p => (
-            <div class={`bg-gray-50 dark:bg-slate-800 rounded-card p-8 border-l-4 ${p.accent} border border-gray-100 dark:border-slate-700 hover:shadow-card-hover transition-all duration-300 group`}>
-              <div class="flex items-start justify-between mb-4">
-                <span class="font-mono text-xs text-terra bg-orange-50 dark:bg-slate-700 px-2 py-1 rounded">{p.category}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-gray-900 dark:text-white mb-3">{p.title}</h3>
-              <p class="text-gray-600 dark:text-slate-400 text-sm leading-relaxed mb-5">{p.desc}</p>
-              <div class="flex flex-wrap gap-2">
-                {p.tags.map(tag => (
-                  <span class="font-mono text-xs px-2 py-1 bg-slate-900 dark:bg-slate-700 text-slate-100 rounded">{tag}</span>
+        <div class="border-t border-slate-900 dark:border-white/40">
+          {businessAreas.map((a, i) => (
+            <div class="grid lg:grid-cols-12 gap-x-8 gap-y-3 py-6 border-b border-slate-200 dark:border-white/10">
+              <h3 class="lg:col-span-4 flex items-baseline gap-3 font-display font-bold text-lg text-slate-900 dark:text-white">
+                <span class="font-mono text-xs font-medium text-terra-hover dark:text-terra-light">{String(i + 1).padStart(2, '0')}</span>
+                {a.name}
+              </h3>
+              <ul class="lg:col-span-8 grid sm:grid-cols-2 gap-x-8 gap-y-3">
+                {a.items.map((it) => (
+                  <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm min-w-0">
+                    <span class="text-slate-800 dark:text-slate-100">{it.title}</span>
+                    {it.client && <span class="text-slate-500 dark:text-slate-400 shrink-0">{it.client}</span>}
+                    {it.major && (
+                      <span class="shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-tag bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">주요</span>
+                    )}
+                    {it.ongoing && (
+                      <span class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true"></span>
+                        진행 중
+                      </span>
+                    )}
+                    {it.note && (
+                      <span class="w-full font-mono text-xs text-slate-500 dark:text-slate-400">{it.note}</span>
+                    )}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Tech Cases: Mobile Only -->
-    <section class="md:hidden py-16 bg-gray-50 dark:bg-slate-800 border-t border-gray-100 dark:border-slate-700">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="font-display text-label text-terra tracking-widest uppercase block mb-3">Tech Cases</span>
-          <h2 class="font-display font-bold text-4xl text-gray-900 dark:text-white">기술 케이스</h2>
+    <!-- 자체 프로젝트 -->
+    <section class="bg-slate-900 dark:bg-slate-950 text-white py-16 lg:py-24">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="font-mono text-xs font-medium tracking-wide text-terra-light mb-3">자체 프로젝트</p>
+          <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight mb-4">직접 만들어 쓰는 프로젝트</h2>
+          <p class="text-slate-300 leading-relaxed">고객 프로젝트와 별개로 레퍼런스엑스가 직접 만들어 쓰는 프로젝트입니다. 아래 수치는 자체 인프라 기준입니다.</p>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              title: '월 $1.5 인프라',
-              desc: 'GitHub Pages + AWS Route53 조합으로 일반 서버 대비 77% 비용 절감을 달성한 홈페이지 운영 사례.',
-            },
-            {
-              title: '43초 배포 파이프라인',
-              desc: 'GitHub Actions 기반 완전 자동화 CI/CD. 코드 커밋부터 프로덕션 배포까지 평균 43초.',
-            },
-            {
-              title: 'AI 페어 프로그래밍',
-              desc: 'Claude Code + MCP + Git Worktree로 구현한 AI 자동화 개발 환경. 개발 생산성 3배 향상.',
-            },
-          ].map(tc => (
-            <div class="bg-white dark:bg-slate-900 rounded-feature p-6 border border-gray-100 dark:border-slate-700">
-              <h4 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-2">{tc.title}</h4>
-              <p class="text-gray-600 dark:text-slate-400 text-sm leading-relaxed">{tc.desc}</p>
-            </div>
-          ))}
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 bg-white/[0.03] ring-1 ring-white/10 rounded-card p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl mb-2">RefX 홈페이지</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6 max-w-lg">
+              Astro와 Tailwind CSS로 만든 정적 사이트입니다. GitHub Pages에 올리고 DNS는 AWS Route53으로 관리합니다.
+            </p>
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-y-5 border-t border-white/10 pt-5 mb-6">
+              <div>
+                <dt class="text-xs text-slate-400 mb-1">월 인프라 비용</dt>
+                <dd class="font-display font-bold text-2xl">$1.5</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-400 mb-1">S3+CloudFront 대비</dt>
+                <dd class="font-display font-bold text-2xl">77<span class="font-sans text-sm font-medium text-slate-400 ml-0.5">% 절감</span></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-400 mb-1">배포 소요</dt>
+                <dd class="font-display font-bold text-2xl">43<span class="font-sans text-sm font-medium text-slate-400 ml-0.5">초</span></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-400 mb-1">가동률</dt>
+                <dd class="font-display font-bold text-2xl">99.5<span class="font-sans text-sm font-medium text-slate-400 ml-0.5">%</span></dd>
+              </div>
+            </dl>
+            <ul class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+              {['Astro 5', 'Tailwind CSS', 'GitHub Pages', 'GitHub Actions', 'AWS Route53'].map((t) => (
+                <li class="px-2 py-1 rounded-tag border border-white/15">{t}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 bg-white/[0.03] ring-1 ring-white/10 rounded-card p-6 sm:p-8 flex flex-col">
+            <h3 class="font-display font-bold text-xl mb-2">개발 자동화 파이프라인</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Claude Code, MCP, Git Worktree, tmux를 묶어 여러 작업을 나란히 진행하는 사내 개발 환경입니다.
+            </p>
+            <ul class="mt-auto flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+              {['Claude Code', 'MCP', 'Git Worktree', 'tmux'].map((t) => (
+                <li class="px-2 py-1 rounded-tag border border-white/15">{t}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="py-20 bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8 text-center">
-        <h2 class="font-display font-black text-4xl text-gray-900 dark:text-white mb-4">
-          다음 프로젝트는 당신의 것입니다
-        </h2>
-        <p class="text-gray-600 dark:text-slate-300 mb-8">귀사의 요구사항에 맞는 솔루션을 제안해 드립니다.</p>
-        <a href="/contact"
-          class="px-8 py-4 bg-terra text-white font-display font-bold rounded-btn hover:bg-terra-hover transition-colors">
-          프로젝트 문의하기
-        </a>
+    <section class="bg-white dark:bg-slate-900 py-16 lg:py-20">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-bold text-2xl lg:text-3xl tracking-tight text-slate-900 dark:text-white mb-2">비슷한 프로젝트를 준비하고 계신가요</h2>
+          <p class="text-slate-600 dark:text-slate-300">프로젝트 개요와 일정을 보내 주시면 검토 후 답변드립니다.</p>
+        </div>
+        <a href="/contact" class="btn btn-primary">프로젝트 문의</a>
       </div>
     </section>
   </main>

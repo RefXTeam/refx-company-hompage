@@ -1,9 +1,9 @@
 # 🚀 RefX 회사 홈페이지
 
-**99.5% 가동률의 백엔드 기술력과 200+ 고객이 인정한 레퍼런스커피 브랜드**
+**Spring Boot·Java와 AWS·GCP로 백엔드·클라우드 시스템을 구축하는 개발 전문 기업, 레퍼런스엑스(RefX)의 회사 홈페이지**
 
-> Spring Boot 4.x.x + Java 25 LTS + Claude Code AI 자동화 전문가가 만드는 혁신적인 가치
-> 월 $1.5 초저비용 인프라로 77% 비용 절감을 달성한 실전 사례
+> 2025년 3월 창업 · 사업 영역 6개 · 거래처 15개사 · 수행 프로젝트 20+건
+> 이 홈페이지 자체는 월 $1.5 인프라(GitHub Pages + Route53)로 운영합니다
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.refx.kr&style=for-the-badge&logo=firefox&logoColor=white)](https://www.refx.kr)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Deploy-success?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RefXTeam/refx-company-hompage/actions)
@@ -12,17 +12,17 @@
 
 ## 🌟 프로젝트 하이라이트
 
-- 🎯 **99.5% 가동률** - Spring Boot 실시간 모니터링 시스템
-- 💰 **77% 비용 절감** - AWS S3+CloudFront 대비 월 $5 절약 ($6.5 → $1.5)
-- ⚡ **43초 배포** - GitHub Actions 완전 자동화
-- 📱 **10페이지 완전 반응형** - 모바일/태블릿/데스크톱 최적화
-- 🔍 **SEO 완벽 최적화** - 메타 태그, 사이트맵, 구조화된 데이터
-- ☕ **200+ 고객 서비스** - 네이버 스마트스토어 레퍼런스커피 브랜드
-- 🏢 **대기업 프로젝트 경험** - 티머니, 한식진흥원, 삼성전자 포트폴리오
-- 🤖 **AI 기술 고도화** - 멀티모달 인터랙션 플랫폼 개발
-- ☕ **Java 25 LTS + Spring Boot 4.x.x** - 최신 버전 백엔드 기술 스택
-- 🧠 **Claude Code AI 자동화** - Git Worktree + tmux + MCP 병렬 개발 워크플로우
-- ⚖️ **Facebook 앱 준수** - 완전한 법적 문서 및 데이터 삭제 정책
+- **포지셔닝** - 백엔드·클라우드 개발 전문 기업 (Spring Boot · Java · AWS · GCP · AI 파이프라인 · AI 개발 자동화)
+- **포트폴리오** - 주요 프로젝트 6건의 실제 기간으로 그린 타임라인(2025.05 ~ 2026.10)과 사업 영역 6개별 수행 프로젝트
+- **프로젝트 데이터 한 곳 관리** - `src/data/projects.ts` 하나로 홈·포트폴리오·서비스·회사소개가 같은 값을 씀
+- **9페이지 반응형 + 다크모드** - 모바일/태블릿/데스크톱, 라이트/다크
+- **SEO** - 메타 태그, 사이트맵, 구조화된 데이터
+- **Facebook 앱 준수** - 법적 문서 및 데이터 삭제 정책
+
+### 홈페이지 자체 인프라 수치 (회사 전체 실적이 아님)
+- **월 $1.5 운영** - AWS S3+CloudFront 구성 대비 77% 절감 ($6.5 → $1.5)
+- **43초 배포** - GitHub Actions 자동화
+- **99.5% 가동률** - www.refx.kr 기준
 
 ## 🌐 배포 URL
 - **🏠 메인 사이트**: [www.refx.kr](https://www.refx.kr)
@@ -66,7 +66,7 @@ refx-company-homepage/
 │   ├── pages/          # 페이지 파일들
 │   ├── components/     # 재사용 컴포넌트
 │   ├── layouts/        # 레이아웃 템플릿
-│   └── content/        # 콘텐츠 파일
+│   └── data/           # 프로젝트·회사 현황 데이터 (projects.ts)
 ├── public/             # 정적 파일
 │   ├── CNAME          # GitHub Pages 도메인 설정
 │   └── images/        # 이미지 파일
@@ -77,11 +77,10 @@ refx-company-homepage/
 ## 🌍 페이지 구성
 
 ### 메인 페이지
-- **홈** (`/`) - 메인 랜딩 페이지
+- **홈** (`/`) - 메인 랜딩 페이지 (총 9페이지: 메인 5 + 법적 문서 3 + 404)
 - **회사소개** (`/about`) - 레퍼런스엑스 소개
-- **개발서비스** (`/services`) - 백엔드 개발 서비스
-- **레퍼런스커피** (`/coffee`) - 커피 브랜드 소개
-- **포트폴리오** (`/portfolio`) - 완료 프로젝트
+- **개발서비스** (`/services`) - 사업 영역 6개와 기술 스택
+- **포트폴리오** (`/portfolio`) - 주요 프로젝트 타임라인, 영역별 수행 프로젝트
 - **연락처** (`/contact`) - 문의 폼
 
 ### 법적 문서 (Facebook 앱 제출용)
@@ -151,9 +150,7 @@ Value: refxteam.github.io
 ## 📞 연락처
 
 - **이메일**: contact@refx.kr
-- **전화**: 070-4145-8080 (평일 9:00-18:00)
-- **GitHub**: [@RefXTeam](https://github.com/RefXTeam)
-- **레퍼런스커피**: [스마트스토어](https://smartstore.naver.com/refcoffee)
+- **GitHub**: [RefXTeam](https://github.com/RefXTeam)
 
 ## 📝 개발 가이드라인
 

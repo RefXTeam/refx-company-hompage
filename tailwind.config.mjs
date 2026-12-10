@@ -19,19 +19,6 @@ export default {
           DEFAULT: '#F9FAFB',
           2: '#F3F4F6',
         },
-        // Coffee brand
-        coffee: {
-          50: '#FFFBEB',
-          100: '#faf7f2',
-          200: '#e8d5c0',
-          300: '#FCD34D',
-          400: '#D97706',
-          500: '#bc7e4f',
-          600: '#92400E',
-          700: '#78350F',
-          800: '#764833',
-          900: '#603d2c',
-        },
         // Blue system (light mode)
         blue: {
           50: '#EFF6FF',
@@ -54,7 +41,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Montserrat', 'sans-serif'],
+        display: ['Montserrat', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         sans: ['Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['Roboto Mono', 'Courier New', 'monospace'],
       },
@@ -82,17 +69,23 @@ export default {
         'card': '12px',
         'btn': '6px',
         'feature': '10px',
+        'tag': '4px',
+        'panel': '16px',
       },
       boxShadow: {
         'card': '0 4px 24px rgba(0,0,0,0.08)',
         'card-hover': '0 8px 40px rgba(0,0,0,0.14)',
         'nav': '0 1px 0 rgba(0,0,0,0.08)',
+        // Elevation scale (two-layer). e1 = resting card, e2 = raised, e3 = floating
+        'e1': '0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.04)',
+        'e2': '0 2px 4px rgb(15 23 42 / 0.06), 0 8px 16px -4px rgb(15 23 42 / 0.08)',
+        'e3': '0 4px 8px rgb(15 23 42 / 0.06), 0 16px 32px -8px rgb(15 23 42 / 0.14)',
+        'bevel': 'inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(15 23 42 / 0.16)',
       },
       backgroundImage: {
         'gradient-terra': 'linear-gradient(135deg, #B85C35 0%, #8B4424 100%)',
         'gradient-blue': 'linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%)',
         'gradient-dark': 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-        'gradient-coffee': 'linear-gradient(135deg, #78350F 0%, #92400E 100%)',
         'dot-pattern': 'radial-gradient(circle, #94A3B8 1px, transparent 1px)',
       },
     },
