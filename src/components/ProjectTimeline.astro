@@ -7,8 +7,8 @@ interface Props {
 }
 const { compact = false } = Astro.props;
 
-const cols = compact ? 'md:grid-cols-[136px_minmax(0,1fr)]' : 'md:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[264px_minmax(0,1fr)]';
-const gridLeft = compact ? 'md:left-[136px]' : 'md:left-[112px] lg:left-[264px]';
+const cols = compact ? 'md:grid-cols-[152px_minmax(0,1fr)]' : 'md:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[264px_minmax(0,1fr)]';
+const gridLeft = compact ? 'md:left-[152px]' : 'md:left-[112px] lg:left-[264px]';
 const rowH = compact ? 'md:h-11' : 'md:h-14';
 
 const rows = clientProjects.map((p) => {
@@ -57,8 +57,7 @@ const rows = clientProjects.map((p) => {
           <!-- 이름 -->
           <div class="min-w-0 md:pr-4 flex md:block items-baseline justify-between gap-3 mb-1.5 md:mb-0">
             <div class="min-w-0 flex md:block items-baseline gap-2">
-              <p class="text-sm font-bold truncate md:leading-tight">{r.client}</p>
-              <p class={`text-xs text-slate-500 dark:text-slate-400 truncate ${compact ? '' : 'lg:hidden'}`}>{r.short}</p>
+              <p class="text-sm font-bold truncate md:leading-tight">{r.short}</p>
               {!compact && (
                 <p class="hidden lg:block text-xs text-slate-500 dark:text-slate-400 truncate">{r.title}</p>
               )}
@@ -68,7 +67,7 @@ const rows = clientProjects.map((p) => {
             </p>
           </div>
           <!-- 막대 -->
-          <div class="relative h-5" title={`${r.client} · ${r.title} · ${fmtMonth(r.start)} – ${fmtMonth(r.end)}`}>
+          <div class="relative h-5" title={`${r.title} · ${fmtMonth(r.start)} – ${fmtMonth(r.end)}`}>
             {r.ongoing && (
               <span
                 class="absolute inset-y-0 rounded-tag border border-dashed border-slate-400 dark:border-slate-500 bg-slate-100 dark:bg-white/5"
