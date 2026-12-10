@@ -12,7 +12,7 @@ const stats = [
   { label: '창업', value: company.foundedLabel, unit: '' },
 ];
 
-const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
+const rowCols = 'lg:grid-cols-[176px_minmax(0,1fr)_168px_216px_88px_64px]';
 ---
 
 <BaseLayout
@@ -67,8 +67,8 @@ const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
         <!-- 목록 -->
         <div class="surface rounded-card overflow-hidden">
           <div class={`hidden lg:grid ${rowCols} gap-x-6 items-center h-11 px-8 bg-slate-50 dark:bg-white/[0.03] border-b border-slate-200 dark:border-white/10 text-xs font-medium text-slate-500 dark:text-slate-400`}>
-            <span>고객사</span>
             <span>프로젝트</span>
+            <span>제목</span>
             <span>과업 · 기술</span>
             <span>기간</span>
             <span class="text-right">개월</span>
@@ -79,7 +79,7 @@ const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
               const d = durationOf(p);
               return (
                 <li class={`grid grid-cols-[minmax(0,1fr)_auto] ${rowCols} gap-x-6 gap-y-2 items-center px-5 sm:px-8 py-4 lg:py-0 lg:h-16 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors`}>
-                  <p class="text-sm font-bold text-slate-900 dark:text-white">{p.client}</p>
+                  <p class="text-sm font-bold text-slate-900 dark:text-white">{p.short}</p>
                   <p class="col-span-2 lg:col-span-1 row-start-2 lg:row-start-auto text-sm text-slate-700 dark:text-slate-300 lg:truncate">{p.title}</p>
                   <ul class="col-span-2 lg:col-span-1 row-start-3 lg:row-start-auto flex flex-wrap gap-1.5">
                     {p.work.map((w) => (
@@ -137,7 +137,6 @@ const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
                 {a.items.map((it) => (
                   <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm min-w-0">
                     <span class="text-slate-800 dark:text-slate-100">{it.title}</span>
-                    {it.client && <span class="text-slate-500 dark:text-slate-400 shrink-0">{it.client}</span>}
                     {it.major && (
                       <span class="shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-tag bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">주요</span>
                     )}
