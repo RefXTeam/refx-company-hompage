@@ -2,122 +2,152 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { businessAreas, company } from '../data/projects';
+
+// 영역 설명은 영역 이름과 수행 프로젝트 제목에서 읽히는 범위로만 쓴다.
+const areaDesc: Record<string, string> = {
+  '클라우드 / AWS 인프라': 'AWS와 GCP 위에 서비스 인프라를 구축하고, 그 위에서 돌아가는 서버 개발을 지원합니다.',
+  '네트워크 인프라': '네트워크 구성과 운영에 필요한 기술을 지원합니다.',
+  '백엔드 시스템 구축': 'Spring Boot·Java로 업무 시스템의 서버를 구축하고, 운영·유지보수까지 이어서 맡습니다.',
+  '웹 / 대시보드 개발': '웹사이트와 웹 대시보드를 개발하고 유지보수합니다.',
+  '핀테크 / 결제 / 송금': '핀테크 서비스의 기능 개발과 관리 시스템 구축을 맡습니다.',
+  'AI 서비스 / 봇': 'AI 서비스의 백엔드와 DB 설계, AI 파이프라인 구축, 봇 개발을 지원합니다.',
+};
+
+const stack = [
+  { category: 'Backend', items: ['Java 25 LTS', 'Spring Boot 4.x', 'Spring Security', 'JPA/Hibernate', 'QueryDSL'] },
+  { category: 'Database', items: ['MySQL', 'PostgreSQL', 'Redis', 'MongoDB', 'Elasticsearch'] },
+  { category: 'Cloud & Infra', items: ['AWS EC2/RDS/S3', 'GCP', 'Docker', 'Kubernetes', 'GitHub Actions', 'Nginx'] },
+  { category: 'AI & Automation', items: ['AI 파이프라인 구축', 'Claude Code', 'MCP Protocol', 'Git Worktree', 'tmux', 'OpenAI API'] },
+];
+
+const steps = [
+  { step: '01', title: '요구사항 분석', desc: '만들 시스템의 범위와 일정, 연동 대상을 확인합니다.' },
+  { step: '02', title: '설계', desc: '아키텍처와 데이터 구조, API를 먼저 정하고 합의합니다.' },
+  { step: '03', title: '개발과 검토', desc: 'Claude Code와 MCP를 써서 구현하고, 변경마다 코드 검토를 거칩니다.' },
+  { step: '04', title: '배포와 운영', desc: 'GitHub Actions로 빌드와 배포를 자동화하고, 필요하면 유지보수를 이어 갑니다.' },
+];
 ---
 
-<BaseLayout title="개발서비스 - RefX" description="Spring Boot 4.x + Java 25 LTS + Claude Code AI 자동화 전문 백엔드 개발 서비스">
+<BaseLayout
+  title="개발서비스 - RefX"
+  description="레퍼런스엑스(RefX)의 개발 서비스. Spring Boot·Java와 AWS·GCP 기반 백엔드·클라우드 시스템 구축부터 웹·대시보드, 핀테크, AI 서비스까지 사업 영역 6개를 소개합니다."
+>
   <Header />
   <main>
-    <!-- Hero: Dark Technical -->
-    <section class="bg-slate-900 text-white py-24 lg:py-32 relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10"
-        style="background-image: radial-gradient(circle, #94A3B8 1px, transparent 1px); background-size: 28px 28px;">
+    <!-- Hero: dark -->
+    <section class="bg-slate-900 dark:bg-slate-950 text-white border-b border-transparent dark:border-white/10">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 py-14 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs font-medium tracking-wide text-terra-light mb-4">Services</p>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.15] sm:leading-[1.15] mb-6">
+              백엔드·클라우드 시스템을<br>설계하고 구축합니다
+            </h1>
+            <p class="text-slate-300 text-base lg:text-lg leading-relaxed max-w-xl mb-8">
+              Spring Boot·Java와 AWS·GCP를 기반으로 서버와 인프라를 만들고,
+              그 위에 올라가는 웹·대시보드와 AI 서비스 개발까지 함께 다룹니다.
+            </p>
+            <a href="/contact" class="btn btn-primary">프로젝트 문의</a>
+          </div>
+          <ol class="lg:col-span-5 font-mono text-sm border-t border-white/10" aria-label="사업 영역">
+            {businessAreas.map((a, i) => (
+              <li class="flex items-center gap-4 h-11 border-b border-white/10">
+                <span class="text-xs text-slate-500">{String(i + 1).padStart(2, '0')}</span>
+                <a href={`#area-${i + 1}`} class="font-sans text-slate-100 hover:text-terra-light transition-colors">{a.name}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
-      <div class="relative max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <span class="font-display text-label text-terra tracking-widest uppercase block mb-4">Development Services</span>
-          <h1 class="font-display font-black text-5xl md:text-6xl leading-tight mb-6">
-            최신 기술로<br>만드는 <span class="text-terra">정밀한</span><br>백엔드 시스템
-          </h1>
-          <p class="text-slate-300 text-lg leading-relaxed mb-8">
-            Spring Boot 4.x + Java 25 LTS + Claude Code AI 자동화. 99.5% 가동률, 월 $1.5 인프라 비용의 검증된 기술력.
-          </p>
-          <a href="/contact"
-            class="px-6 py-3 bg-terra text-white font-display font-bold rounded-btn hover:bg-terra-hover transition-colors">
-            프로젝트 문의하기
+    </section>
+
+    <!-- 사업 영역 -->
+    <section class="bg-slate-50 dark:bg-slate-950 py-16 lg:py-24">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="eyebrow mb-3">사업 영역 <span class="num">{company.areas}</span>개</p>
+            <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight text-slate-900 dark:text-white">영역별로 하는 일</h2>
+          </div>
+          <a href="/portfolio" class="text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-1.5 hover:text-terra-hover dark:hover:text-terra-light transition-colors">
+            수행 프로젝트 보기
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
           </a>
         </div>
-      </div>
-    </section>
 
-    <!-- Services Grid -->
-    <section class="py-24 bg-white dark:bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="font-display text-label text-terra tracking-widest uppercase block mb-3">Services</span>
-          <h2 class="font-display font-bold text-4xl text-gray-900 dark:text-white">제공 서비스</h2>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { icon: '⚙️', title: '백엔드 시스템 개발', desc: 'Spring Boot 4.x + Java 25 LTS 기반 고성능 백엔드 API 및 마이크로서비스 아키텍처 설계·구현.', accent: 'border-blue-700', tag: 'CORE' },
-            { icon: '🤖', title: 'AI 개발 자동화', desc: 'Claude Code + MCP 프로토콜로 개발 워크플로우 자동화. Git Worktree + tmux 기반 AI 페어 프로그래밍.', accent: 'border-terra', tag: 'AI' },
-            { icon: '☁️', title: '클라우드 인프라', desc: 'AWS 기반 확장 가능한 인프라 설계. 월 $1.5 초저비용 운영 사례 보유. 99.5% 가동률 보장.', accent: 'border-green-500', tag: 'INFRA' },
-            { icon: '🔄', title: 'CI/CD 파이프라인', desc: 'GitHub Actions 기반 자동 빌드·테스트·배포. 평균 배포 시간 43초의 빠른 릴리즈 사이클.', accent: 'border-yellow-500', tag: 'DEVOPS' },
-            { icon: '🔌', title: 'API 설계 & 연동', desc: 'RESTful API 및 GraphQL 설계. MCP 서버 구축, 외부 서비스 연동, OpenAPI 문서화.', accent: 'border-blue-400', tag: 'API' },
-            { icon: '📊', title: '기술 컨설팅', desc: '레거시 시스템 현대화, 아키텍처 리뷰, Spring Boot 마이그레이션 가이드 및 기술 자문.', accent: 'border-orange-400', tag: 'CONSULTING' },
-          ].map(s => (
-            <div class={`bg-gray-50 dark:bg-slate-800 rounded-card p-6 border-l-4 ${s.accent} border border-gray-100 dark:border-slate-700`}>
-              <div class="flex items-start justify-between mb-4">
-                <span class="text-3xl">{s.icon}</span>
-                <span class="font-mono text-xs text-gray-400 bg-gray-100 dark:bg-slate-700 px-2 py-1 rounded">{s.tag}</span>
+        <div class="surface rounded-card divide-y divide-slate-200 dark:divide-white/10">
+          {businessAreas.map((a, i) => (
+            <div id={`area-${i + 1}`} class="scroll-mt-20 grid lg:grid-cols-12 gap-x-8 gap-y-3 px-5 sm:px-8 py-6 lg:py-7">
+              <h3 class="lg:col-span-3 flex items-baseline gap-3 font-display font-bold text-lg text-slate-900 dark:text-white">
+                <span class="font-mono text-xs font-medium text-terra-hover dark:text-terra-light">{String(i + 1).padStart(2, '0')}</span>
+                {a.name}
+              </h3>
+              <p class="lg:col-span-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{areaDesc[a.name]}</p>
+              <div class="lg:col-span-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">수행 프로젝트</p>
+                <ul class="space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                  {a.items.slice(0, 3).map((it) => (
+                    <li class="flex items-baseline gap-2">
+                      <span class="w-1 h-1 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0 -translate-y-1" aria-hidden="true"></span>
+                      {it.title}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-2">{s.title}</h3>
-              <p class="text-gray-600 dark:text-slate-400 text-sm leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Tech Stack -->
-    <section class="py-24 bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="font-display text-label text-terra tracking-widest uppercase block mb-3">Tech Stack</span>
-          <h2 class="font-display font-bold text-4xl text-white">기술 스택</h2>
+    <!-- 기술 스택 -->
+    <section class="bg-slate-900 dark:bg-slate-950 text-white py-16 lg:py-24 border-y border-transparent dark:border-white/10">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-medium tracking-wide text-terra-light mb-3">Tech Stack</p>
+          <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight">기술 스택</h2>
         </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { category: 'Backend', items: ['Java 25 LTS', 'Spring Boot 4.x', 'Spring Security', 'JPA/Hibernate', 'QueryDSL'] },
-            { category: 'Database', items: ['MySQL', 'PostgreSQL', 'Redis', 'MongoDB', 'Elasticsearch'] },
-            { category: 'Cloud & Infra', items: ['AWS EC2/RDS/S3', 'Docker', 'Kubernetes', 'GitHub Actions', 'Nginx'] },
-            { category: 'AI & Automation', items: ['Claude Code', 'MCP Protocol', 'Git Worktree', 'tmux', 'OpenAI API'] },
-          ].map(cat => (
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+          {stack.map((cat) => (
             <div>
-              <h4 class="font-display font-bold text-xs text-terra tracking-wider uppercase mb-4">{cat.category}</h4>
-              <div class="space-y-2">
-                {cat.items.map(item => (
-                  <p class="font-mono text-sm text-slate-300">{item}</p>
-                ))}
-              </div>
+              <h3 class="font-mono text-xs text-slate-400 pb-3 mb-3 border-b border-white/10">{cat.category}</h3>
+              <ul class="space-y-2.5 font-mono text-sm text-slate-200">
+                {cat.items.map((item) => <li>{item}</li>)}
+              </ul>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Process -->
-    <section class="py-24 bg-white dark:bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="font-display text-label text-terra tracking-widest uppercase block mb-3">Process</span>
-          <h2 class="font-display font-bold text-4xl text-gray-900 dark:text-white">개발 프로세스</h2>
+    <!-- 진행 방식 -->
+    <section class="bg-white dark:bg-slate-900 py-16 lg:py-24">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="mb-10">
+          <p class="eyebrow mb-3">Process</p>
+          <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight text-slate-900 dark:text-white">진행 방식</h2>
         </div>
-        <div class="grid md:grid-cols-4 gap-6">
-          {[
-            { step: '01', title: '요구사항 분석', desc: '비즈니스 목표와 기술 요구사항을 면밀히 분석하고 최적 아키텍처를 설계합니다.' },
-            { step: '02', title: 'AI 기반 개발', desc: 'Claude Code + MCP로 빠르고 3배 향상.' },
-            { step: '03', title: '테스트 & 검증', desc: '자동화 CI/CD로 43초 내 프로덕션 배포.' },
-            { step: '04', title: 'CI/CD 배포', desc: '99.5% 가동률 보장, 지속적인 기술 지원.' },
-          ].map(p => (
-            <div class="border-t-2 border-terra pt-6">
-              <span class="font-mono text-terra text-sm font-bold block mb-3">{p.step}</span>
-              <h4 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-2">{p.title}</h4>
-              <p class="text-gray-600 dark:text-slate-400 text-sm leading-relaxed">{p.desc}</p>
-            </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+          {steps.map((p) => (
+            <li class="border-t-2 border-slate-900 dark:border-white/40 pt-5">
+              <span class="font-mono text-xs font-medium text-terra-hover dark:text-terra-light block mb-3">{p.step}</span>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">{p.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{p.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="py-20 bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8 text-center">
-        <h2 class="font-display font-black text-4xl text-gray-900 dark:text-white mb-4">프로젝트를 시작할 준비가 되셨나요?</h2>
-        <p class="text-gray-600 dark:text-slate-300 mb-8">요구사항을 공유해 주시면 최적의 솔루션을 제안해 드립니다.</p>
-        <a href="/contact"
-          class="px-8 py-4 bg-blue-700 text-white font-display font-bold rounded-btn hover:bg-blue-800 transition-colors">
-          무료 상담 신청하기 →
-        </a>
+    <section class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-white/10 py-16 lg:py-20">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-bold text-2xl lg:text-3xl tracking-tight text-slate-900 dark:text-white mb-2">어떤 시스템을 만들지 알려 주세요</h2>
+          <p class="text-slate-600 dark:text-slate-300">요구사항을 보내 주시면 범위와 진행 방식을 정리해 답변드립니다.</p>
+        </div>
+        <a href="/contact" class="btn btn-primary">프로젝트 문의</a>
       </div>
     </section>
   </main>

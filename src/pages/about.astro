@@ -2,159 +2,135 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { businessAreas, company, projectCount } from '../data/projects';
+
+const facts = [
+  { k: '회사명', v: '레퍼런스엑스 (RefX)' },
+  { k: '창업', v: `${company.foundedLabel}` },
+  { k: '사업 영역', v: `${company.areas}개` },
+  { k: '거래처', v: `${company.partners}개사` },
+  { k: '수행 프로젝트', v: `${company.projectsLabel}건` },
+];
+
+const principles = [
+  {
+    num: '01',
+    title: '지원 기간이 긴 최신 버전으로',
+    desc: 'Java 25 LTS와 Spring Boot 4.x를 기준으로 개발합니다. 오래 운영할 시스템일수록 출발점이 되는 버전을 신중하게 고릅니다.',
+  },
+  {
+    num: '02',
+    title: '배포는 절차로',
+    desc: '빌드와 배포를 GitHub Actions로 자동화합니다. 같은 변경은 누가 올려도 같은 과정을 거치게 합니다.',
+  },
+  {
+    num: '03',
+    title: 'AI를 개발 과정 안에',
+    desc: 'Claude Code와 MCP, Git Worktree, tmux를 묶어 구현과 코드 검토에 씁니다.',
+  },
+];
 ---
 
-<BaseLayout title="회사소개 - RefX" description="기술과 커피가 만나는 곳, 레퍼런스엑스의 이야기">
+<BaseLayout
+  title="회사소개 - RefX"
+  description="레퍼런스엑스(RefX)는 Spring Boot·Java와 AWS·GCP로 백엔드·클라우드 시스템을 구축하는 개발 전문 기업입니다. 2025년 3월 창업."
+>
   <Header />
   <main>
 
-    <!-- Hero: Mobile/Tablet = Coffee Gradient -->
-    <section class="lg:hidden bg-gradient-to-br from-coffee-700 via-coffee-800 to-coffee-900 text-white py-20">
-      <div class="max-w-8xl mx-auto px-6">
-        <span class="font-display text-label text-coffee-300 tracking-widest uppercase block mb-4">About · 회사소개</span>
-        <h1 class="font-display font-black text-5xl md:text-6xl leading-tight mb-5">
-          기술과 커피,<br>두 가지 열정으로<br><span class="text-coffee-300">만드는 가치</span>
-        </h1>
-        <p class="text-coffee-100 text-base md:text-lg leading-relaxed max-w-md">
-          백엔드 개발 전문 기업이자 프리미엄 커피 브랜드.<br>두 영역 모두에서 타협 없는 품질을 추구합니다.
-        </p>
-      </div>
-    </section>
-
-    <!-- Hero: Desktop = White Minimal -->
-    <section class="hidden lg:block bg-white dark:bg-slate-900 py-32 border-b border-gray-100 dark:border-slate-800">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-16 items-end">
-          <div>
-            <span class="font-display text-label text-terra tracking-widest uppercase block mb-6">About · 회사소개</span>
-            <h1 class="font-display font-black text-8xl leading-[0.88] text-gray-900 dark:text-white">
-              기술과 커피,<br>두 가지 열정.
+    <!-- Hero -->
+    <section class="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-white/10">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 py-14 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div class="lg:col-span-7">
+            <p class="eyebrow mb-4">About</p>
+            <h1 class="font-display font-extrabold text-[30px] leading-[1.25] sm:text-4xl sm:leading-[1.25] lg:text-5xl lg:leading-[1.2] tracking-tight text-slate-900 dark:text-white mb-6">
+              Spring&nbsp;Boot·Java와 AWS·GCP로<br class="hidden sm:block">
+              백엔드·클라우드 시스템을 구축하는<br class="hidden sm:block">
+              개발 전문 기업
             </h1>
-          </div>
-          <div class="pb-3">
-            <p class="text-gray-600 dark:text-slate-300 text-lg leading-relaxed">
-              백엔드 개발 전문 기업이자 프리미엄 커피 브랜드 레퍼런스커피를 운영합니다.<br>
-              두 영역 모두에서 타협 없는 품질을 추구합니다.
+            <p class="text-slate-600 dark:text-slate-300 text-base lg:text-lg leading-relaxed max-w-xl">
+              레퍼런스엑스는 2025년 3월에 창업했습니다.
+              서버와 인프라를 만드는 일을 중심으로, 웹·대시보드와 AI 서비스 개발까지 함께 맡고 있습니다.
             </p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Stats Bar: All Sizes -->
-    <section class="bg-coffee-50 dark:bg-slate-800 lg:bg-gray-50 lg:dark:bg-slate-800 py-10 border-b border-coffee-100 dark:border-slate-700 lg:border-gray-100">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="grid grid-cols-3 gap-4 md:gap-10">
-          {[
-            { value: '99.5%', label: '서비스 가동률' },
-            { value: '200+', label: '누적 고객사' },
-            { value: '$1.5', label: '월 인프라 비용' },
-          ].map(stat => (
-            <div>
-              <p class="font-display font-black text-3xl md:text-4xl text-coffee-700 dark:text-coffee-300 lg:text-gray-900 lg:dark:text-white mb-1">{stat.value}</p>
-              <p class="text-xs md:text-sm text-coffee-600 dark:text-slate-400 lg:text-gray-500 font-display">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Story -->
-    <section class="py-20 lg:py-32 bg-white dark:bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span class="font-display text-label text-terra tracking-widest uppercase block mb-3">Our Story</span>
-            <h2 class="font-display font-bold text-3xl lg:text-4xl text-gray-900 dark:text-white mb-6">
-              개발자가 커피를<br>로스팅하는 이유
-            </h2>
-            <div class="space-y-4 text-gray-600 dark:text-slate-300 leading-relaxed text-sm lg:text-base">
-              <p>RefX는 백엔드 개발에 대한 깊은 열정에서 시작했습니다. Spring Boot와 Java로 복잡한 시스템을 설계하고, 코드 한 줄로 수천 명의 사용자 경험을 바꾸는 일에 보람을 느꼈습니다.</p>
-              <p>그 과정에서 좋은 커피가 개발자의 집중력과 창의성을 얼마나 높이는지 발견했고, 직접 원두를 선별하고 로스팅하기 시작했습니다. 그렇게 레퍼런스커피가 탄생했습니다.</p>
-              <p>기술과 커피, 두 가지 모두 정밀함과 디테일에 대한 집착에서 최고의 결과물이 나온다는 것을 알고 있습니다.</p>
-            </div>
-          </div>
-
-          <!-- Desktop: Decorative Visual -->
-          <div class="hidden lg:flex items-center justify-center">
-            <div class="relative w-72 h-72">
-              <div class="absolute inset-0 rounded-full bg-gradient-to-br from-coffee-100 to-coffee-200 dark:from-slate-700 dark:to-slate-600 opacity-70"></div>
-              <div class="absolute inset-8 rounded-full bg-gradient-to-br from-terra/20 to-coffee-300/30"></div>
-              <div class="absolute inset-16 rounded-full bg-gradient-to-br from-terra/30 to-coffee-400/40"></div>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="text-6xl">☕</span>
+          <dl class="lg:col-span-5 surface rounded-card divide-y divide-slate-200 dark:divide-white/10" aria-label="회사 개요">
+            {facts.map((f) => (
+              <div class="flex items-center justify-between gap-6 h-12 px-5 sm:px-6">
+                <dt class="text-sm text-slate-500 dark:text-slate-400">{f.k}</dt>
+                <dd class="num text-sm font-bold text-slate-900 dark:text-white text-right">{f.v}</dd>
               </div>
-            </div>
-          </div>
-
+            ))}
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Mission / Vision -->
-    <section class="py-20 lg:py-24 bg-gray-50 dark:bg-slate-800">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <span class="font-display text-label text-terra tracking-widest uppercase block mb-8">Mission & Vision</span>
+    <!-- 하는 일 -->
+    <section class="bg-white dark:bg-slate-900 py-16 lg:py-24">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="eyebrow mb-3">하는 일</p>
+            <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight text-slate-900 dark:text-white mb-5">서버와 인프라에서 시작합니다</h2>
+            <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p>
+                발권 관리서버, AFC 서버, IBE 시스템처럼 업무의 중심에 놓이는 백엔드를 구축해 왔습니다.
+                AWS와 GCP 위에 인프라를 올리고, 운영과 유지보수까지 이어서 맡기도 합니다.
+              </p>
+              <p>
+                같은 팀이 웹사이트와 대시보드, 핀테크 서비스 기능, AI 서비스의 백엔드와 DB 설계, AI 파이프라인 구축도 다룹니다.
+              </p>
+            </div>
+            <a href="/portfolio" class="mt-8 btn btn-secondary">
+              <span class="num">주요 프로젝트 {projectCount}건 보기</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
+            </a>
+          </div>
 
-        <!-- Mobile/Tablet: Colored Cards -->
-        <div class="grid md:grid-cols-2 gap-6 lg:hidden">
-          <div class="bg-blue-700 rounded-card p-8 text-white">
-            <span class="font-display font-black text-4xl text-blue-300 block mb-3">01</span>
-            <h3 class="font-display font-bold text-xl mb-3">기술로 가치를 창조한다</h3>
-            <p class="text-blue-100 text-sm leading-relaxed">최신 기술과 AI 자동화로 클라이언트의 비즈니스 문제를 해결하고, 지속 가능한 성장을 돕습니다.</p>
-          </div>
-          <div class="bg-coffee-700 rounded-card p-8 text-white">
-            <span class="font-display font-black text-4xl text-coffee-300 block mb-3">02</span>
-            <h3 class="font-display font-bold text-xl mb-3">기술과 문화를 잇는 브랜드</h3>
-            <p class="text-coffee-100 text-sm leading-relaxed">개발 기술과 커피 문화를 연결하는 독특한 브랜드로, 두 영역에서 모두 업계를 선도합니다.</p>
-          </div>
-        </div>
-
-        <!-- Desktop: Plain Numbered -->
-        <div class="hidden lg:grid lg:grid-cols-2 gap-16">
-          <div>
-            <span class="font-mono font-bold text-terra text-sm block mb-4">01</span>
-            <h3 class="font-display font-bold text-2xl text-gray-900 dark:text-white mb-3">기술로 가치를 창조한다</h3>
-            <p class="text-gray-600 dark:text-slate-400 leading-relaxed">최신 기술과 AI 자동화로 클라이언트의 비즈니스 문제를 해결하고, 지속 가능한 성장을 돕습니다.</p>
-          </div>
-          <div>
-            <span class="font-mono font-bold text-terra text-sm block mb-4">02</span>
-            <h3 class="font-display font-bold text-2xl text-gray-900 dark:text-white mb-3">기술과 문화를 잇는 브랜드</h3>
-            <p class="text-gray-600 dark:text-slate-400 leading-relaxed">개발 기술과 커피 문화를 연결하는 독특한 브랜드로, 두 영역에서 모두 업계를 선도합니다.</p>
-          </div>
+          <ol class="lg:col-span-7 border-t border-slate-900 dark:border-white/40" aria-label="사업 영역">
+            {businessAreas.map((a, i) => (
+              <li class="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 border-b border-slate-200 dark:border-white/10">
+                <span class="font-mono text-xs font-medium text-terra-hover dark:text-terra-light w-6">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display font-bold text-lg text-slate-900 dark:text-white">{a.name}</span>
+                <span class="w-full sm:w-auto sm:ml-auto pl-10 sm:pl-0 text-sm text-slate-500 dark:text-slate-400 sm:text-right">
+                  {a.items.slice(0, 2).map((it) => it.title).join(' · ')}
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- Core Values -->
-    <section class="py-20 lg:py-24 bg-white dark:bg-slate-900">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8">
-        <span class="font-display text-label text-terra tracking-widest uppercase block mb-8">Core Values</span>
-        <div class="grid md:grid-cols-3 gap-6">
-          {[
-            { num: '01', icon: '🎯', title: '정밀함', desc: '코드든 커피든, 디테일이 품질을 결정합니다. 한 줄의 코드, 한 알의 원두에도 최선을 다합니다.' },
-            { num: '02', icon: '🚀', title: '혁신', desc: 'Java 25 LTS, Claude Code AI 등 최신 기술을 가장 먼저 도입하고 적용합니다.' },
-            { num: '03', icon: '🤝', title: '신뢰', desc: '99.5% 가동률과 200+ 만족 고객이 증명하는 신뢰. 수치로 약속을 지킵니다.' },
-          ].map(v => (
-            <div class="bg-gray-50 dark:bg-slate-800 rounded-feature p-6 border border-gray-100 dark:border-slate-700">
-              <span class="font-mono font-bold text-terra text-xs block mb-3">{v.num}</span>
-              <div class="text-2xl mb-3">{v.icon}</div>
-              <h4 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-2">{v.title}</h4>
-              <p class="text-gray-600 dark:text-slate-400 text-sm leading-relaxed">{v.desc}</p>
-            </div>
+    <!-- 일하는 방식 -->
+    <section class="bg-slate-900 dark:bg-slate-950 text-white py-16 lg:py-24 border-y border-transparent dark:border-white/10">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-medium tracking-wide text-terra-light mb-3">일하는 방식</p>
+          <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tight">세 가지 기준</h2>
+        </div>
+        <ol class="grid md:grid-cols-3 gap-x-8 gap-y-8">
+          {principles.map((v) => (
+            <li class="border-t border-white/20 pt-5">
+              <span class="font-mono text-xs font-medium text-terra-light block mb-3">{v.num}</span>
+              <h3 class="font-display font-bold text-xl mb-3">{v.title}</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">{v.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="py-20 bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800">
-      <div class="max-w-8xl mx-auto px-6 lg:px-8 text-center">
-        <h2 class="font-display font-black text-3xl lg:text-4xl text-gray-900 dark:text-white mb-4">함께 일하고 싶으신가요?</h2>
-        <p class="text-gray-600 dark:text-slate-300 mb-8">프로젝트 문의나 협업 제안을 환영합니다.</p>
-        <a href="/contact" class="px-8 py-4 bg-terra text-white font-display font-bold rounded-btn hover:bg-terra-hover transition-colors">
-          문의하기 →
-        </a>
+    <section class="bg-white dark:bg-slate-900 py-16 lg:py-20">
+      <div class="max-w-8xl mx-auto px-5 lg:px-8 flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-bold text-2xl lg:text-3xl tracking-tight text-slate-900 dark:text-white mb-2">함께 만들 시스템이 있다면</h2>
+          <p class="text-slate-600 dark:text-slate-300">프로젝트 문의와 협업 제안 모두 받습니다.</p>
+        </div>
+        <a href="/contact" class="btn btn-primary">프로젝트 문의</a>
       </div>
     </section>
 

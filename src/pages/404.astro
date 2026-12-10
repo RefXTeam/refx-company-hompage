@@ -2,60 +2,43 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const links = [
+  { name: '회사소개', href: '/about', desc: '레퍼런스엑스가 하는 일' },
+  { name: '개발서비스', href: '/services', desc: '사업 영역과 기술 스택' },
+  { name: '포트폴리오', href: '/portfolio', desc: '수행 프로젝트와 타임라인' },
+  { name: '연락처', href: '/contact', desc: '프로젝트 문의' },
+];
 ---
 
 <BaseLayout title="페이지를 찾을 수 없습니다 - RefX" description="요청하신 페이지를 찾을 수 없습니다.">
   <Header />
 
-  <main class="min-h-screen flex items-center justify-center py-16">
-    <div class="max-w-2xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-      <!-- 404 Visual -->
-      <div class="mb-8">
-        <div class="text-8xl md:text-9xl font-bold text-gray-200 mb-4">404</div>
-        <div class="text-6xl mb-4">☕💻</div>
-      </div>
+  <main class="bg-slate-50 dark:bg-slate-950">
+    <div class="max-w-8xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-sm text-terra-hover dark:text-terra-light mb-4">HTTP 404 · Not Found</p>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-slate-900 dark:text-white mb-5">
+            페이지를 찾을 수 없습니다
+          </h1>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-md">
+            주소가 바뀌었거나 없어진 페이지입니다. 홈으로 돌아가거나 메뉴에서 찾는 내용을 골라 주세요.
+          </p>
+          <a href="/" class="btn btn-primary">홈으로 돌아가기</a>
+        </div>
 
-      <!-- Error Message -->
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-        페이지를 찾을 수 없습니다
-      </h1>
-      <p class="text-xl text-gray-600 mb-8">
-        요청하신 페이지가 존재하지 않거나 이동되었을 수 있습니다.<br>
-        커피 한 잔과 함께 다른 페이지를 둘러보시겠어요?
-      </p>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-        <a href="/" class="bg-refx-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-          홈으로 돌아가기
-        </a>
-        <a href="/coffee" class="bg-coffee-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-coffee-700 transition-colors">
-          커피 보러가기
-        </a>
-      </div>
-
-      <!-- Quick Links -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-        <a href="/about" class="text-gray-600 hover:text-refx-primary transition-colors">
-          회사소개
-        </a>
-        <a href="/services" class="text-gray-600 hover:text-refx-primary transition-colors">
-          개발서비스
-        </a>
-        <a href="/portfolio" class="text-gray-600 hover:text-refx-primary transition-colors">
-          포트폴리오
-        </a>
-        <a href="/contact" class="text-gray-600 hover:text-refx-primary transition-colors">
-          연락처
-        </a>
-      </div>
-
-      <!-- Fun Message -->
-      <div class="mt-12 p-6 bg-gray-50 rounded-lg">
-        <p class="text-gray-600 italic">
-          "코드에 버그가 있을 때는 커피를, 페이지를 못 찾을 때도 커피를..."<br>
-          - 개발자의 영원한 진리
-        </p>
+        <ul class="lg:col-span-6 surface rounded-card divide-y divide-slate-200 dark:divide-white/10">
+          {links.map((l) => (
+            <li>
+              <a href={l.href} class="flex items-center gap-4 h-16 px-5 sm:px-6 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                <span class="text-sm font-bold text-slate-900 dark:text-white w-24 shrink-0">{l.name}</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400 truncate">{l.desc}</span>
+                <svg class="ml-auto w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </main>
