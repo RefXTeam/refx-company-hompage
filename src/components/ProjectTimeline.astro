@@ -1,6 +1,6 @@
 ---
-// 고객 프로젝트 6건의 실제 기간으로 그리는 간트형 타임라인 (축: 2025.05 ~ 2026.10)
-import { clientProjects, axisMonths, barOf, durationOf, fmtMonth, projectCount } from '../data/projects';
+// 주요 프로젝트의 실제 기간으로 그리는 간트형 타임라인 (축은 data/projects.ts 의 AXIS_START ~ AXIS_END)
+import { clientProjects, axisMonths, barOf, durationOf, fmtMonth, doneCount, ongoingCount } from '../data/projects';
 
 interface Props {
   compact?: boolean;
@@ -9,12 +9,14 @@ const { compact = false } = Astro.props;
 
 const cols = compact ? 'md:grid-cols-[136px_minmax(0,1fr)]' : 'md:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[264px_minmax(0,1fr)]';
 const gridLeft = compact ? 'md:left-[136px]' : 'md:left-[112px] lg:left-[264px]';
-const rowH = compact ? 'md:h-12' : 'md:h-14';
+const rowH = compact ? 'md:h-11' : 'md:h-14';
 
 const rows = clientProjects.map((p) => {
   const bar = barOf(p);
   const dur = durationOf(p);
-  return { ...p, bar, dur, inside: bar.right > 80 };
+  // 라벨 자리: 막대 오른쪽이 기본, 축 끝에 가까우면 막대 안, 막대가 짧으면 막대 왼쪽
+  const place = bar.right <= 80 ? 'after' : bar.width >= 14 ? 'inside' : 'before';
+  return { ...p, bar, dur, place };
 });
 ---
 
@@ -67,14 +69,25 @@ const rows = clientProjects.map((p) => {
           </div>
           <!-- 막대 -->
           <div class="relative h-5" title={`${r.client} · ${r.title} · ${fmtMonth(r.start)} – ${fmtMonth(r.end)}`}>
+            {r.ongoing && (
+              <span
+                class="absolute inset-y-0 rounded-tag border border-dashed border-slate-400 dark:border-slate-500 bg-slate-100 dark:bg-white/5"
+                style={`left:${r.bar.left}%;width:${r.bar.width}%`}
+              ></span>
+            )}
             <span
-              class="absolute inset-y-0 rounded-tag bg-slate-700 dark:bg-slate-300"
-              style={`left:${r.bar.left}%;width:${r.bar.width}%`}
+              class={`absolute inset-y-0 bg-slate-700 dark:bg-slate-300 ${r.ongoing ? 'rounded-l-tag' : 'rounded-tag'}`}
+              style={`left:${r.bar.left}%;width:${r.ongoing ? r.bar.doneWidth : r.bar.width}%`}
             ></span>
-            {r.inside ? (
+            {r.place === 'inside' ? (
               <span
                 class="num absolute inset-y-0 flex items-center text-[11px] leading-none font-medium text-white dark:text-slate-900"
                 style={`right:calc(${100 - r.bar.right}% + 8px)`}
+              >{r.dur.label}</span>
+            ) : r.place === 'before' ? (
+              <span
+                class="num absolute inset-y-0 flex items-center text-[11px] leading-none text-slate-500 dark:text-slate-400 whitespace-nowrap"
+                style={`right:calc(${100 - r.bar.left}% + 8px)`}
               >{r.dur.label}</span>
             ) : (
               <span
@@ -92,13 +105,27 @@ const rows = clientProjects.map((p) => {
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4 text-xs text-slate-500 dark:text-slate-400">
     <span class="inline-flex items-center gap-2">
       <span class="inline-block w-6 h-2.5 rounded-[2px] bg-slate-700 dark:bg-slate-300" aria-hidden="true"></span>
-      프로젝트 기간 (시작일 – 종료일)
+      프로젝트 기간
     </span>
-    <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
-      <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7" />
-      </svg>
-      <span class="num">{projectCount}건 모두 완료</span>
+    {ongoingCount > 0 && (
+      <span class="inline-flex items-center gap-2 mr-auto">
+        <span class="inline-block w-6 h-2.5 rounded-[2px] border border-dashed border-slate-400 dark:border-slate-500 bg-slate-100 dark:bg-white/5" aria-hidden="true"></span>
+        남은 예정 기간
+      </span>
+    )}
+    <span class="inline-flex items-center gap-x-3 gap-y-1 flex-wrap">
+      <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7" />
+        </svg>
+        <span class="num">{doneCount}건 완료</span>
+      </span>
+      {ongoingCount > 0 && (
+        <span class="inline-flex items-center gap-1.5 text-blue-700 dark:text-blue-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true"></span>
+          <span class="num">{ongoingCount}건 진행 중</span>
+        </span>
+      )}
     </span>
   </div>
 </div>

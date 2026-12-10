@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectTimeline from '../components/ProjectTimeline.astro';
-import { recentProjects, projectCount, company, businessAreas, fmtDate, durationOf } from '../data/projects';
+import { recentProjects, projectCount, company, businessAreas, fmtDate, durationOf, axisLabel } from '../data/projects';
 
 const recent = recentProjects.slice(0, 4);
 
@@ -56,7 +56,7 @@ const spec = [
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-panel shadow-e2 dark:shadow-none">
               <div class="flex items-baseline justify-between gap-4 px-5 sm:px-6 pt-5">
                 <h2 class="text-sm font-bold text-slate-900 dark:text-white">주요 프로젝트 <span class="num">{projectCount}</span>건 타임라인</h2>
-                <p class="num font-mono text-xs text-slate-500 dark:text-slate-400">2025.05 – 2026.10</p>
+                <p class="num font-mono text-xs text-slate-500 dark:text-slate-400">{axisLabel}</p>
               </div>
               <div class="px-5 sm:px-6 pt-3 pb-5">
                 <ProjectTimeline compact />
@@ -169,10 +169,17 @@ const spec = [
                 <time datetime={p.start}>{fmtDate(p.start)}</time> – <time datetime={p.end}>{fmtDate(p.end)}</time>
                 <span class="font-sans text-slate-400 dark:text-slate-500"> · {durationOf(p).label}</span>
               </p>
+              {p.ongoing ? (
+                <span class="col-start-2 row-start-1 md:col-start-auto md:row-start-auto justify-self-end inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true"></span>
+                  진행 중
+                </span>
+              ) : (
               <span class="col-start-2 row-start-1 md:col-start-auto md:row-start-auto justify-self-end inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7" /></svg>
                 완료
               </span>
+              )}
             </li>
           ))}
         </ul>

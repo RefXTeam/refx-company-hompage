@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectTimeline from '../components/ProjectTimeline.astro';
-import { clientProjects, projectCount, company, businessAreas, fmtDate, durationOf } from '../data/projects';
+import { clientProjects, projectCount, company, businessAreas, fmtDate, durationOf, axisLabel } from '../data/projects';
 
 const stats = [
   { label: '수행 프로젝트', value: company.projectsLabel, unit: '건' },
@@ -17,7 +17,7 @@ const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
 
 <BaseLayout
   title="포트폴리오 - RefX"
-  description="레퍼런스엑스(RefX)가 수행한 백엔드·클라우드 프로젝트. 주요 프로젝트 6건의 기간 타임라인과 사업 영역 6개별 수행 프로젝트를 정리했습니다."
+  description={`레퍼런스엑스(RefX)가 수행한 백엔드·클라우드 프로젝트. 주요 프로젝트 ${projectCount}건의 기간 타임라인과 사업 영역 ${company.areas}개별 수행 프로젝트를 정리했습니다.`}
 >
   <Header />
   <main>
@@ -57,7 +57,7 @@ const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-panel shadow-e2 dark:shadow-none">
           <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 sm:px-8 pt-6">
             <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">주요 프로젝트 <span class="num">{projectCount}</span>건 타임라인</h2>
-            <p class="num font-mono text-xs text-slate-500 dark:text-slate-400">2025.05 – 2026.10 · 월 단위 눈금</p>
+            <p class="num font-mono text-xs text-slate-500 dark:text-slate-400">{axisLabel} · 월 단위 눈금</p>
           </div>
           <div class="px-5 sm:px-8 pt-4 pb-6">
             <ProjectTimeline />
@@ -94,10 +94,17 @@ const rowCols = 'lg:grid-cols-[152px_minmax(0,1fr)_168px_216px_72px_56px]';
                     <span class="lg:hidden font-sans"> · {d.label}</span>
                   </p>
                   <p class="hidden lg:block num text-xs text-right text-slate-700 dark:text-slate-200">{d.label}</p>
-                  <span class="col-start-2 row-start-1 lg:col-start-auto lg:row-start-auto justify-self-end inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  {p.ongoing ? (
+                <span class="col-start-2 row-start-1 lg:col-start-auto lg:row-start-auto justify-self-end inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true"></span>
+                  진행 중
+                </span>
+              ) : (
+              <span class="col-start-2 row-start-1 lg:col-start-auto lg:row-start-auto justify-self-end inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7" /></svg>
                     완료
                   </span>
+              )}
                 </li>
               );
             })}
