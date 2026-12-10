@@ -37,7 +37,7 @@ const legal = [
 
       <!-- 메뉴 -->
       <div class="md:col-span-2">
-        <h3 class="text-xs font-medium text-slate-500 mb-4">메뉴</h3>
+        <h3 class="text-xs font-medium text-slate-400 mb-4">메뉴</h3>
         <ul class="space-y-3">
           {menu.map((l) => (
             <li><a href={l.href} class="text-slate-300 hover:text-white text-sm transition-colors">{l.name}</a></li>
@@ -47,7 +47,7 @@ const legal = [
 
       <!-- 약관 -->
       <div class="md:col-span-2">
-        <h3 class="text-xs font-medium text-slate-500 mb-4">약관·정책</h3>
+        <h3 class="text-xs font-medium text-slate-400 mb-4">약관·정책</h3>
         <ul class="space-y-3">
           {legal.map((l) => (
             <li><a href={l.href} class="text-slate-300 hover:text-white text-sm transition-colors">{l.name}</a></li>
@@ -57,14 +57,14 @@ const legal = [
 
       <!-- 연락처 -->
       <div class="col-span-2 md:col-span-3">
-        <h3 class="text-xs font-medium text-slate-500 mb-4">연락처</h3>
+        <h3 class="text-xs font-medium text-slate-400 mb-4">연락처</h3>
         <dl class="space-y-3 text-sm">
           <div class="flex gap-4">
-            <dt class="w-12 shrink-0 text-slate-500">이메일</dt>
+            <dt class="w-12 shrink-0 text-slate-400">이메일</dt>
             <dd><a href="mailto:contact@refx.kr" class="text-slate-300 hover:text-white transition-colors">contact@refx.kr</a></dd>
           </div>
           <div class="flex gap-4">
-            <dt class="w-12 shrink-0 text-slate-500">웹</dt>
+            <dt class="w-12 shrink-0 text-slate-400">웹</dt>
             <dd><a href="https://www.refx.kr" class="text-slate-300 hover:text-white transition-colors">www.refx.kr</a></dd>
           </div>
         </dl>
@@ -72,8 +72,8 @@ const legal = [
     </div>
 
     <div class="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-2">
-      <p class="num text-slate-500 text-xs">© {currentYear} RefX (레퍼런스엑스). All rights reserved.</p>
-      <p class="text-slate-600 text-xs font-mono">Astro · Tailwind CSS · GitHub Pages</p>
+      <p class="num text-slate-400 text-xs">© {currentYear} RefX (레퍼런스엑스). All rights reserved.</p>
+      <p class="text-slate-400 text-xs font-mono">Astro · Tailwind CSS · GitHub Pages</p>
     </div>
   </div>
 </footer>
